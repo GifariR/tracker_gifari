@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0f19">
+<link rel="manifest" href="manifest.json">
+<title>Dompet Gifari</title>
+<style>html,body{margin:0;height:100%;background:#0b0f19}iframe{border:0;width:100%;height:100%;display:block}</style>
+</head>
+<body>
+<script>
+// URL web app disimpan di HP, bukan di file (repo GitHub-nya publik)
+var KEY = 'dompet_url', url = localStorage.getItem(KEY);
+if (!url) {
+  url = (prompt('Paste URL web app (yang akhirannya /exec)') || '').trim();
+  if (url.indexOf('https://script.google.com/') === 0 && url.slice(-5) === '/exec') localStorage.setItem(KEY, url);
+  else url = null;
+}
+if (url) {
+  var f = document.createElement('iframe');
+  f.src = url;
+  document.body.appendChild(f);
+} else {
+  document.body.innerHTML = '<p style="color:#fff;padding:20px">URL belum valid. Tutup lalu buka lagi.</p>';
+}
+</script>
+</body>
+</html>
