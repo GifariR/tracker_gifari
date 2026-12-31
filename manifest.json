@@ -1,6 +1,6 @@
 {
-  "name": "Dompet Gifari",
-  "short_name": "Dompet",
+  "name": "Money Tracker Gifari",
+  "short_name": "Money Tracker Gifari",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
